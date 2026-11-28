@@ -16,73 +16,123 @@ Scope {
 			id: mainWindow
 			required property var modelData
 			screen: modelData
+
+			color: Appearance.alpha(Appearance.colours.light, 0.0)
 			anchors { top: true; left: true; right: true }
-			implicitHeight: BarConf.barHeight + BarConf.screenSeparator.height
-			//color: AppearanceConf.alpha(AppearanceConf.bg, 0.0)
-			color: AppearanceConf.alpha(AppearanceConf.bg, 0.2)
+			implicitHeight: {
+				let height = BarConf.barHeight
+				let padding = Appearance.padding.smallest
+				let sep = BarConf.screenSeparator.height
+				let sepShow = BarConf.screenSeparator.show
+
+				return height + padding + (sepShow ? sep : 0)
+			}
 
 			Rectangle {
-				height: BarConf.screenSeparator.height
-				color: BarConf.screenSeparator.color
+				id: screenSeparatorRect
+				visible: BarConf.screenSeparator.show
 
-				anchors.bottom: parent.bottom
-				anchors.left: parent.left
-				anchors.right: parent.right
+				color: BarConf.screenSeparator.color
+				implicitHeight: BarConf.screenSeparator.height
+
+				anchors {
+					bottom: parent.bottom
+					left: parent.left
+					right: parent.right
+				}
 			}
-			//color: "#FF000050"
 
 			// Left section
-			RowLayout {
+			Rectangle {
+				id: leftSectionWrapper
+
+				visible: leftLayout.implicitWidth > 0 && leftLayout.implicitHeight > 0
+
+				color: Appearance.colours.black
+				border.color: Appearance.alpha(Appearance.colours.light, 0.1)
+				border.width: 0
+
+				implicitHeight: BarConf.barHeight
+				implicitWidth: leftLayout.implicitWidth + Appearance.padding.def * 2
+				radius: (implicitHeight / 2) - 1
+
 				anchors {
 					left: parent.left
-					leftMargin: AppearanceConf.padding.largest
-					verticalCenter: parent.verticalCenter
+					bottom: parent.bottom
+					leftMargin: Appearance.padding.largest
 				}
-				spacing: BarConf.spacing.def
 
-				Text {
-					text: Icons.osIcons.hyprland
-					color: AppearanceConf.text
-					font.family: AppearanceConf.font.family.nerd
-					font.pixelSize: AppearanceConf.font.size.largest
+				RowLayout {
+					id: leftLayout
+					spacing: BarConf.spacing.def
+					anchors.centerIn: parent
+
+					OsIconComp {}
 				}
 			}
-			
-			// Center section (absolutely positioned)
-			RowLayout {
-				anchors.centerIn: parent
-				spacing: BarConf.spacing.def
-				IslandWrapper {}
-			}
-			
-			// Right section
-			RowLayout {
+
+			// Center section
+			StyledRect {
+				id: centerSectionWrapper
+
+				visible: centerLayout.implicitWidth > 0 && centerLayout.implicitHeight > 0
+
+				color: Appearance.colours.black
+				border.color: Appearance.alpha(Appearance.colours.light, 0.1)
+				border.width: 0
+
+				implicitWidth: centerLayout.implicitWidth + Appearance.padding.def * 2
+				implicitHeight: BarConf.barHeight
+				radius: (implicitHeight / 2) - 1
+				clip: true
+				animate: true
+
 				anchors {
-					right: parent.right
-					rightMargin: AppearanceConf.padding.largest
-					verticalCenter: parent.verticalCenter
+					bottom: parent.bottom
+					horizontalCenter: parent.horizontalCenter
 				}
-				spacing: BarConf.spacing.def
-				/*
-				PulseButton {
-					StyledRect {
-						color: "transparent"
-						implicitWidth: text.implicitWidth + 10
-						implicitHeight: text.implicitHeight
-						Text {
-							id: text
-							text: "test"
-							color: "white"
-							anchors.centerIn: parent
-							font.pointSize: 14
-						}
+
+				RowLayout {
+					id: centerLayout
+					spacing: BarConf.spacing.def
+					anchors.centerIn: parent
+
+					IslandWrapper {
+						visible: BarConf.status.showIsland
 					}
 				}
-				*/
-				VolumeComp {}
-				NetworkComp {}
-				BluetoothComp {}
-				ClockComp {}
+			}
+
+			// Right section
+			Rectangle {
+				id: rightSectionWrapper
+
+				visible: rightLayout.implicitWidth > 0 && rightLayout.implicitHeight > 0
+
+				color: Appearance.colours.black
+				border.color: Appearance.alpha(Appearance.colours.light, 0.1)
+				border.width: 0
+
+				implicitWidth: rightLayout.implicitWidth + Appearance.padding.def * 2
+				implicitHeight: BarConf.barHeight
+				radius: (implicitHeight / 2) - 1
+
+				anchors {
+					right: parent.right
+					bottom: parent.bottom
+					rightMargin: Appearance.padding.largest
+				}
+
+				RowLayout {
+					id: rightLayout
+					spacing: BarConf.spacing.def
+					anchors.centerIn: parent
+
+					VolumeComp     { visible: BarConf.status.showVolume }
+					NetworkComp    { visible: BarConf.status.showNetwork }
+					BluetoothComp  { visible: BarConf.status.showBluetooth }
+					ClockComp      { visible: BarConf.status.showClock }
+				}
 			}
 		}
 	}

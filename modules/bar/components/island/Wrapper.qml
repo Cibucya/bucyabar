@@ -7,34 +7,25 @@ import qs.components
 Item {
 	id: root
 
-	implicitWidth: background.implicitWidth
-	implicitHeight: background.implicitHeight
+	implicitWidth: wrapper.implicitWidth
+	implicitHeight: wrapper.implicitHeight
 
-	StyledRect {
-		id: background
-
-		visible: BarConf.status.showIsland
+	Rectangle {
+		id: wrapper
 
 		anchors.centerIn: parent
 
-		// Use layout's implicit size plus padding
-		implicitHeight: BarConf.barHeight - AppearanceConf.padding.small
-		implicitWidth: layout.implicitWidth + (AppearanceConf.padding.smaller * 2)
-		clip: true
-
-		animate: true
-
+		implicitHeight: layout.implicitHeight
+		implicitWidth: layout.implicitWidth
 		color: "transparent"
-		border.color: AppearanceConf.alpha(AppearanceConf.text, 0.3)
-		border.width: 2
 
 		RowLayout {
 			id: layout
 
 			anchors.centerIn: parent
-			anchors.leftMargin : AppearanceConf.padding.smaller
-			anchors.rightMargin : AppearanceConf.padding.smaller
-			spacing: AppearanceConf.padding.small
+			anchors.leftMargin : Appearance.padding.smaller
+			anchors.rightMargin : Appearance.padding.smaller
+			spacing: Appearance.padding.small
 
 			ActiveToplevelIcon {
 				id: activeToplevelIcon
@@ -49,14 +40,6 @@ Item {
 				visible: implicitWidth > 0 && implicitHeight > 0
 				Layout.alignment: Qt.AlignVCenter
 			}
-		}
-
-		MouseArea {
-			anchors.fill: parent
-			hoverEnabled: true
-
-			onEntered: background.border.width = 3
-			onExited: background.border.width = 2
 		}
 	}
 }

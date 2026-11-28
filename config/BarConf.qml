@@ -8,7 +8,7 @@ Singleton {
 	id: root
 
 	readonly property Spacing spacing: Spacing {}
-	readonly property int barHeight: 30
+	readonly property int barHeight: 29
 	readonly property real barOpacity: 0.4
 	readonly property int networkMenuWidth: 250
 	readonly property int volumeBarWidth: 125
@@ -29,10 +29,12 @@ Singleton {
 		readonly property bool showIsland: true
 		readonly property bool showActiveToplevelTitle: true
 		readonly property bool showVolume: true
+		readonly property bool showClock: true
 	}
 
 	component ScreenSeparator: QtObject {
+		readonly property bool show: false
 		readonly property int height: 1
-		readonly property string color: AppearanceConf.alpha(AppearanceConf.colors.bright, 0.1);
+		readonly property string color: Appearance.alpha(Appearance.colours.bright, 0.1);
 	}
 }
