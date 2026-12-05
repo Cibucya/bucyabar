@@ -9,6 +9,6 @@ Singleton {
 	readonly property alias volume: Pipewire.defaultAudioSink?.audio.volume
 
 	PwObjectTracker {
-		objects: [Pipewire.defaultAudioSink]
+		objects: [ Pipewire.defaultAudioSink ]
 	}
 }
